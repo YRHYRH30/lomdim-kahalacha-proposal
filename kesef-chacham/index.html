@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סרטוני חנוכה לכסף חכם · לומדים כהלכה</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f8,#0d0f1d);--card:light-dark(#fff,#161a2d);--ink:light-dark(#161f32,#eceef6);--muted:light-dark(#5b6178,#a3a9c2);--line:light-dark(#e1e4ee,#2a2f4a);--navy:#161f32;--orange:#f7941d;--purple:#6e4faa;--blue:#229ae6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,"Assistant",Arial,sans-serif}
+button{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--navy);color:#fff;padding:40px 0 34px;border-bottom:4px solid;border-image:linear-gradient(90deg,#56c2f4,#229ae6,#6e4faa 80%,#f5d000 80%) 1}
+.kick{color:#9fb3d9;font-weight:700;letter-spacing:.02em;margin:0 0 6px}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.1;margin:0 0 10px;font-weight:900}
+.lead{margin:0;color:#d5dcec;max-width:62ch}
+.lead b{color:#fff}
+main{padding:30px 0 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.day{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:14px 16px 12px;border-bottom:1px solid var(--line)}
+.day b{font-size:20px;font-weight:900}
+.day span{color:var(--muted);font-size:14px;white-space:nowrap}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:15px;margin-inline-end:8px;vertical-align:2px}
+video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+h2{font-size:18px;line-height:1.3;margin:0;font-weight:800}
+.meta{color:var(--muted);font-size:14px;margin:-6px 0 0}
+.dl{text-decoration:none;margin-top:auto;border:0;border-radius:10px;background:var(--navy);color:#fff;font-weight:700;padding:12px 14px;cursor:pointer;display:flex;justify-content:center;gap:8px}
+@media (prefers-color-scheme:dark){.dl{background:#2b3a66}}
+.dl:hover{filter:brightness(1.15)}.dl:disabled{opacity:.6;cursor:wait}
+.st{min-height:1.4em;font-size:14px;color:var(--muted);margin:-4px 0 0}
+.note{margin:28px 0 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kick">לומדים כהלכה × כסף חכם</p>
+  <h1>סרטוני חנוכה לכסף חכם</h1>
+  <p class="lead">ארבעה סרטונים של הרב אהרן דואר, בגרסה שנפתחת ב<b>"שלום לחברי קהילת כסף חכם"</b>. הם מסודרים לפי הימים שבהם הם עולים ליוטיוב של לומדים כהלכה, כל בוקר ב-10:00.</p>
+</div></header>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="note">כל סרטון בגודל 1080×1920, מוכן להעלאה לרשתות. אם ההורדה בטלפון פותחת את הסרטון במקום לשמור אותו, אפשר לשמור אותו מתפריט השיתוף של הדפדפן.</p>
+</main>
+<script>
+const V=[
+ {d:'יום שלישי',date:'8 בדצמבר',t:'מסיבת חנוכה אצל ההורים: אפשר להדליק שם את החנוכייה?',len:'1:17',f:'media/v1.mp4',p:'media/p1.jpg',mb:31,dl:'שלישי 8.12 - הדלקה במסיבת חנוכה - כסף חכם.mp4'},
+ {d:'יום רביעי',date:'9 בדצמבר',t:'לא תגיע הביתה בזמן הדלקת נרות חנוכה? מה עושים',len:'1:31',f:'media/v2.mp4',p:'media/p2.jpg',mb:31,dl:'רביעי 9.12 - מי שלא יכול להדליק בזמן - כסף חכם.mp4'},
+ {d:'יום חמישי',date:'10 בדצמבר',t:'מותר לאכול לפני הדלקת נרות חנוכה?',len:'1:26',f:'media/v3.mp4',p:'media/p3.jpg',mb:31,dl:'חמישי 10.12 - אכילה לפני ההדלקה - כסף חכם.mp4'},
+ {d:'יום שישי',date:'11 בדצמבר',t:'מדליקים ויוצאים מהבית: חייבים להישאר ליד הנרות?',len:'1:11',f:'media/v4.mp4',p:'media/p4.jpg',mb:31,dl:'שישי 11.12 - שהייה ליד הנרות - כסף חכם.mp4'}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('grid').innerHTML=V.map((v,i)=>`<article class="card">
+  <div class="day"><b><span class="n">${i+1}</span>${esc(v.d)}</b><span>${esc(v.date)} · 10:00</span></div>
+  <video controls playsinline preload="none" poster="${esc(v.p)}" src="${esc(v.f)}"></video>
+  <div class="body"><h2>${esc(v.t)}</h2><p class="meta"><span dir="ltr">${v.len}</span> דקות · <span dir="ltr">${v.mb} MB</span></p>
+  <a class="dl" href="${esc(v.f)}" download="${esc(v.dl)}">⬇ הורדת הסרטון</a></div></article>`).join('');
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+</script>
+</body>
+</html>
